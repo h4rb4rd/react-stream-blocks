@@ -1,7 +1,7 @@
 const CODE_BLOCK = [
   '```ts',
-  '// Тег ниже — просто пример внутри кода: парсер его не трогает,',
-  '// потому что мы находимся внутри fenced-блока.',
+  '// The tag below is just a sample inside code: the parser does not touch it,',
+  '// because we are inside a fenced block.',
   'const tag = \'<ui-component name="NotAWidget" />\';',
   '',
   'export function aggregate(orders: Order[]): Totals {',
@@ -19,17 +19,17 @@ const CODE_BLOCK = [
 /**
  * Realistic LLM assistant answer used as the streaming scenario:
  * paragraphs, a code block with an escaped <ui-component> inside,
- * two self-closing widgets and a paired component whose children
- * stream letter by letter into a custom React component.
+ * two self-closing widgets, a paired component whose children stream
+ * letter by letter, and inline markdown (bold / code / link).
  */
 export const DEMO_RESPONSE = [
-  'Конечно! Вот сводка по выручке за четвёртый квартал. Цифры оказались выше прогноза, поэтому я вынес ключевой показатель в живой виджет — его можно покликать прямо сейчас, пока остаток ответа ещё печатается.',
+  'Sure — here is your Q4 revenue summary. The numbers came in above forecast, so I have pulled the key figure into a live widget for you. Feel free to click around inside it while the rest of this answer is still printing.',
   '<ui-component name="MetricsCard" props=\'{"revenue": 142500, "growth": 24.8, "currency": "USD"}\' />',
-  'Если нужны исходные данные — вот функция агрегации, которая сформировала отчёт. Обратите внимание: тег внутри блока кода — просто пример. Парсер игнорирует его, потому что он находится внутри fenced-блока.',
+  'If you prefer the raw data, here is the aggregation function that produced the report. Note the tag inside the code block: it is just a sample string — the parser ignores it because it sits inside a fenced block.',
   CODE_BLOCK,
-  'И ещё проверил погоду, чтобы вы могли спланировать вечер после работы:',
+  'I also checked the weather so you can plan your evening after work:',
   '<ui-component name="WeatherWidget" props=\'{"city": "Amsterdam", "temp": 14, "condition": "Cloudy"}\' />',
-  'Форматирование тоже работает из коробки: вот **живой жирный текст**, немного `инлайн-кода` и ссылка на [документацию React](https://react.dev). Пока маркер форматирования не дописан, парсер добивает его сам — сырые звёздочки и бэктики в UI не мигают.',
-  '<ui-component name="Callout" props=\'{"type": "info"}\'>Это сообщение стримится по буквам внутри кастомного React-компонента.</ui-component>',
-  'Это всё на сегодня. Стрим можно поставить на паузу в любой момент: уже завершённые виджеты не будут перерисовываться, пока текст ниже продолжает печататься. Следите за бейджами «Renders».',
+  'Inline formatting works out of the box too: here is **live bold text**, some `inline code` and a link to the [React documentation](https://react.dev). While a formatting marker is still streaming in, the parser auto-closes it — no raw asterisks or backticks ever flash in the UI.',
+  '<ui-component name="Callout" props=\'{"type": "info"}\'>This message is streaming letter by letter inside a custom React component.</ui-component>',
+  'That is all for today. You can pause the stream at any moment: already completed widgets will not re-render while the text below keeps printing. Watch the Renders badges.',
 ].join('\n\n');

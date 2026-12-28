@@ -40,7 +40,7 @@ export function WeatherWidget({ city, temp, condition }: WeatherWidgetProps) {
         className="widget__button"
         onClick={() => setFahrenheit((value) => !value)}
       >
-        Переключить на °{fahrenheit ? 'C' : 'F'}
+        Switch to °{fahrenheit ? 'C' : 'F'}
       </button>
     </div>
   );

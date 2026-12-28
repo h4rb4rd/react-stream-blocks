@@ -9,10 +9,10 @@ import { DEMO_RESPONSE } from './demo';
 type Status = 'idle' | 'streaming' | 'paused' | 'done';
 
 const STATUS_LABEL: Record<Status, string> = {
-  idle: 'Готов к стриму',
-  streaming: 'Стрим идёт…',
-  paused: 'Пауза',
-  done: 'Стрим завершён',
+  idle: 'Ready to stream',
+  streaming: 'Streaming…',
+  paused: 'Paused',
+  done: 'Stream finished',
 };
 
 const components = { MetricsCard, WeatherWidget, Callout };
@@ -32,7 +32,7 @@ const renderCode = (block: CodeBlock) => (
 const renderFallback = (block: ComponentBlock) => (
   <div className="skeleton" data-component={block.name}>
     <span className="skeleton__dot" />
-    <span>Загрузка данных виджета…</span>
+    <span>Loading widget data…</span>
     <code className="skeleton__name">{block.name}</code>
   </div>
 );
@@ -88,8 +88,8 @@ export function App() {
             react-stream-blocks <span className="header__hint">playground</span>
           </h1>
           <p className="header__subtitle">
-            Стриминговый парсер LLM-ответов с React-адаптером: завершённые блоки
-            не перерисовываются, пока печатается хвост.
+            A streaming parser for LLM responses with a React adapter:
+            completed blocks never re-render while the tail keeps printing.
           </p>
         </div>
         <span className={`chip chip--${status}`}>{STATUS_LABEL[status]}</span>
@@ -103,7 +103,7 @@ export function App() {
             onClick={start}
             disabled={status === 'streaming'}
           >
-            ▶ Старт стрима
+            ▶ Start stream
           </button>
           <button
             type="button"
@@ -111,10 +111,10 @@ export function App() {
             onClick={togglePause}
             disabled={status === 'idle' || status === 'done'}
           >
-            {status === 'paused' ? '⏵ Продолжить' : '⏸ Пауза'}
+            {status === 'paused' ? '⏵ Resume' : '⏸ Pause'}
           </button>
           <button type="button" className="btn" onClick={reset}>
-            ↺ Сброс
+            ↺ Reset
           </button>
           <button
             type="button"
@@ -122,14 +122,14 @@ export function App() {
             onClick={finish}
             disabled={status === 'done'}
           >
-            ⏭ Мгновенно до конца
+            ⏭ Skip to end
           </button>
         </div>
 
         <div className="controls__sliders">
           <label className="control">
             <span>
-              Скорость печати: <b>{speed} мс</b> на чанк
+              Typing speed: <b>{speed} ms</b> per chunk
             </span>
             <input
               type="range"
@@ -142,7 +142,7 @@ export function App() {
           </label>
           <label className="control">
             <span>
-              Размер чанка: <b>{chunkSize}</b> симв.
+              Chunk size: <b>{chunkSize}</b> chars
             </span>
             <input
               type="range"
@@ -170,9 +170,9 @@ export function App() {
         />
         {content.length === 0 && (
           <p className="stream-empty">
-            Нажмите «Старт стрима» — и увидите, как ответ LLM превращается в
-            живые блоки. Виджеты не перерисуются ни разу после сборки, что бы вы
-            ни кликали внутри них.
+            Press "Start stream" to watch an LLM answer turn into live blocks.
+            Widgets never re-render after they are built — no matter what you
+            click inside them.
           </p>
         )}
       </section>

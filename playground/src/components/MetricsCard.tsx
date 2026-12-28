@@ -32,7 +32,7 @@ export function MetricsCard({ revenue, growth, currency }: MetricsCardProps) {
         className="widget__button"
         onClick={() => setShowBreakdown((value) => !value)}
       >
-        {showBreakdown ? 'Скрыть разбивку по месяцам' : 'Показать разбивку по месяцам'}
+        {showBreakdown ? 'Hide monthly breakdown' : 'Show monthly breakdown'}
       </button>
       {showBreakdown && (
         <div className="bars">
