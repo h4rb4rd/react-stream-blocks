@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // GitHub Pages serves the demo from a subpath — asset URLs must match.
+  base: '/react-stream-blocks/',
   plugins: [react()],
   resolve: {
     alias: {

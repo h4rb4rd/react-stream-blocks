@@ -1,6 +1,7 @@
 # react-stream-blocks
 
 [![npm version](https://img.shields.io/npm/v/react-stream-blocks)](https://www.npmjs.com/package/react-stream-blocks)
+[![live demo](https://img.shields.io/badge/live_demo-Playground-8b5cf6)](https://h4rb4rd.github.io/react-stream-blocks/)
 [![bundle size](https://img.shields.io/badge/bundle_size-~14.7_kB-6366f1)](https://bundlephobia.com/package/react-stream-blocks)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
@@ -160,10 +161,15 @@ stream text ──► parseStream — linear O(N) cursor scanner, zero deps
 
 ## Playground
 
+**Live demo is hosted on GitHub Pages — no setup needed:**
+**[https://h4rb4rd.github.io/react-stream-blocks/](https://h4rb4rd.github.io/react-stream-blocks/)**
+
+To run it locally:
+
 ```bash
 cd playground
 npm install
-npm run dev   # → http://localhost:5173
+npm run dev   # → http://localhost:5173/react-stream-blocks/
 ```
 
 The playground aliases `react-stream-blocks` to `../src/index.ts`, so edits
