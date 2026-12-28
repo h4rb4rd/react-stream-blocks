@@ -1,11 +1,71 @@
 # react-stream-blocks
 
+[![npm version](https://img.shields.io/npm/v/react-stream-blocks)](https://www.npmjs.com/package/react-stream-blocks)
+[![bundle size](https://img.shields.io/badge/bundle_size-~14.7_kB-6366f1)](https://bundlephobia.com/package/react-stream-blocks)
+[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+[![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+
 Zero-dependency parser for streaming LLM output with a thin React adapter.
 Turns a raw token stream — paragraphs, fenced code blocks and custom
 `<ui-component>` tags — into stable, memo-friendly React blocks (Generative UI).
 
 - **`react-stream-blocks/core`** — pure TypeScript scanner, O(N), zero dependencies, React-free
 - **`react-stream-blocks`** — the same parser plus `<StreamRenderer>` and `useStreamBlocks` (React ≥ 18 is the only peer dependency)
+
+## Stream an LLM answer (fetch + ReadableStream)
+
+Works with any SSE stream — OpenAI, Anthropic (only the delta field names differ):
+
+```tsx
+import { useState } from 'react';
+import { StreamRenderer } from 'react-stream-blocks';
+
+export function ChatAnswer() {
+  const [content, setContent] = useState('');
+  const [isFinished, setFinished] = useState(false);
+
+  const run = async (prompt: string) => {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${import.meta.env.OPENAI_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        stream: true,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+
+    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += value;
+      const frames = buffer.split('\n\n'); // SSE frames are blank-line separated
+      buffer = frames.pop() ?? '';
+      for (const frame of frames) {
+        const data = frame.replace(/^data: ?/, '');
+        if (data === '[DONE]') {
+          setFinished(true);
+          return;
+        }
+        // Anthropic: content_block_delta → delta.text
+        const delta = JSON.parse(data).choices[0]?.delta?.content ?? '';
+        setContent((prev) => prev + delta);
+      }
+    }
+    setFinished(true);
+  };
+
+  return <StreamRenderer content={content} isFinished={isFinished} />;
+}
+```
+
+Completed blocks keep their identity, so widgets that appeared early in the
+answer never re-render while the tail is still printing.
 
 ## Install
 

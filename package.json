@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Zero-dependency streaming parser for LLM responses with a React adapter (Generative UI / Markdown blocks).",
   "license": "MIT",
+  "author": "h4rb4rd",
   "keywords": [
     "react",
     "llm",
@@ -18,6 +19,10 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/h4rb4rd/react-stream-blocks.git"
+  },
+  "homepage": "https://github.com/h4rb4rd/react-stream-blocks#readme",
+  "bugs": {
+    "url": "https://github.com/h4rb4rd/react-stream-blocks/issues"
   },
   "files": [
     "dist",
